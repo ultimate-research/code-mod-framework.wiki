@@ -28,7 +28,7 @@ if (acmd.is_excute()) { ... }
 Download NXTool to convert your character NROs to ELF files. In your terminal, you'd type
 `./nxtool [path/to/fighter/NRO] --elf=[path/to/output/ELF]`
 
-So for example, 
+For example, 
 ```sh
 > ./nxtool lua2cpp_pfushigisou.nro --elf=lua2cpp_pfushigisou.elf
 ```
@@ -36,7 +36,7 @@ So for example,
 Then we can find the function that we want with a program pre-installed with DEVKITPRO.
 `$DEVKITPRO/devkitA64/bin/aarch64-none-elf-readelf -sW [path/to/character/ELF] | grep "[part of the function name]"`
 
-So if I wanted to find `HitModule__set_status_all` because Ivysaur uses it for her up smash, I'd find:
+If I wanted to find `HitModule__set_status_all` because Ivysaur uses it for her up smash, I'd find:
 ```sh
 > $DEVKITPRO/devkitA64/bin/aarch64-none-elf-readelf -sW lua2cpp_pfushigisou.elf | grep "HitModule"
    122: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND _ZN3app8lua_bind25HitModule__set_whole_implEPNS_26BattleObjectModuleAccessorENS_9HitStatusEi
@@ -81,7 +81,7 @@ void replace_scripts(L2CAgent* l2c_agent, u8 category, int kind) {
 
 In order to specify which character (or weapon, or ...) we would like to replace an ACMD function for, we can use the BATTLE_OBJECT_CATEGORY and KIND of the battle_object associated to the current L2CAgent. Finding which categories correspond to what type of object and which "KIND"s are associated to which characters, search for "BATTLE_OBJECT_CATEGORY" and "FIGHTER_KIND" [here](https://gist.github.com/BenHall-7/4fbe4ae7a466271a24d75fd7589bdaf2). That link tells you what the actual values of the constants are in-game, but since they are also defined in `const_value_table.h` we can use them freely.
 
-So we can see that the syntax 
+We can see that the syntax 
 ```CPP
 l2c_agent->sv_set_function_hash(&shine_replace, hash40("game_speciallwstart"));
 ```
