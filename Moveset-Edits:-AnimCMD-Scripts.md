@@ -30,7 +30,7 @@ Download NXTool to convert your character NROs to ELF files. In your terminal, y
 
 So for example, 
 ```sh
-> ./nxtool lua2cpp_pfushigisou.nro --elf=lua2cpp_pfushigisou.elf`
+> ./nxtool lua2cpp_pfushigisou.nro --elf=lua2cpp_pfushigisou.elf
 ```
 
 Then we can find the function that we want with a program pre-installed with DEVKITPRO.
