@@ -23,4 +23,6 @@ TARGET		:=	my_plugin
 
 # Researching with GHIDRA
 
+This section is likely only necessary if you would like to do code editing or further understand how exactly Ultimate implements some functionality.
+
 The code in Ultimate can be found in many files, and all are precompiled binaries. So, in order to read or replace any functions, we'd recommend [GHIDRA](http://ghidra-sre.org) with [the switch GHIDRA loader](https://github.com/Adubbz/Ghidra-Switch-Loader/releases). 
