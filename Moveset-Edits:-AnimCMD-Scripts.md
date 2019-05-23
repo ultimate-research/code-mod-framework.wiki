@@ -1,6 +1,57 @@
 # Replacing AnimCMD functions
 AnimCMD controls how each of a character's animations work, and it is split into four categories: `game`, `effect`, `expression`, and `sound`. AnimCMD is frame-based, and takes care of a lot of the scripting required to make up what we consider a character's moveset. For example, almost all normal hitboxes are defined in a character's `game` AnimCMD scripts. From here on, "ACMD" and "AnimCMD" will be used interchangeably.
 
+## Reading AnimCMD functions
+The best resource now for reading AnimCMD functions is [ruben_dal's](https://github.com/rubendal) [Smash Ultimate Data Viewer](https://rubendal.github.io/ssbu/#/Character). It has all of a character's article's `game` AnimCMD scripts parsed to look like they originally were written, and also closer to how we'll write code in this framework. 
+
+[TODO: Show example of Ruben's viewer and explain it]
+[TODO: Explain types of functions we can use in ACMD: lua_State, lua_bind]
+
+## Writing AnimCMD functions
+ACMD functions are completely controlled by frames, so the most important functions are related to frames.
+In [our replacement of Fox's shine](source/script_replacement.hpp#L47), we can see the first method of declaring which frame we are working on:
+```C
+// Frame 1
+acmd.frame(1);
+if (acmd.is_excute()) { ... }
+```
+
+Another method that is frequently used is `wait(x)`, which means the frame `x` frames after the previous frame timer. This can be seen in our [replacement of Squirtle's uptilt](source/script_replacement.hpp#L65).
+```C
+// This wait occurred after the previous frame(5)
+// Frame 7
+acmd.wait(2);
+if (acmd.is_excute()) { ... }
+``` 
+
+### What if I want to use a function that isn't yet defined in the framework?
+Download NXTool to convert your character NROs to ELF files. In your terminal, you'd type
+`./nxtool [path/to/fighter/NRO] --elf=[path/to/output/ELF]`
+
+So for example, 
+`./nxtool lua2cpp_pfushigisou.nro --elf=lua2cpp_pfushigisou.elf`
+
+Then we can find the function that we want with a program pre-installed with DEVKITPRO.
+`$DEVKITPRO/devkitA64/bin/aarch64-none-elf-readelf -sW [path/to/character/ELF] | grep "[part of the function name]"`
+
+So if I wanted to find `HitModule__set_status_all` because Ivysaur uses it for her up smash, I'd find:
+```sh
+$DEVKITPRO/devkitA64/bin/aarch64-none-elf-readelf -sW lua2cpp_pfushigisou.elf | grep "HitModule"
+   122: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND _ZN3app8lua_bind25HitModule__set_whole_implEPNS_26BattleObjectModuleAccessorENS_9HitStatusEi
+   350: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND _ZN3app8lua_bind30HitModule__set_status_all_implEPNS_26BattleObjectModuleAccessorENS_9HitStatusEi
+```
+
+And we can see that it's the second one. Now we should add that to our `lua_bind` namespace for `HitModule` in `acmd_wrapper.hpp`. In order to tell the ELF that it should look for the function with this symbol from the `main` of Ultimate, all we have to do is type `asm("symbol")` when declaring the function. As for its types, [TODO]. So a declaration of this function would look like:
+```CPP
+namespace app::lua_bind
+{
+    // other modules...
+    namespace HitModule {
+        void HitModule::set_status_all(u64, int, int) asm("_ZN3app8lua_bind30HitModule__set_status_all_implEPNS_26BattleObjectModuleAccessorENS_9HitStatusEi") LINKABLE;
+    }
+}
+```
+
 ## Using this framework to replace AnimCMD functions
 We'll be working in `script_replacement.hpp`, specifically `replace_scripts()`. Notice how the code is already laid out:
 ```CPP
@@ -33,22 +84,3 @@ So we can see that the syntax
 l2c_agent->sv_set_function_hash(&shine_replace, hash40("game_speciallwstart"));
 ```
 simply has arguments of our replacement function's address and the hash40 of the animation name. Notice it is prepended by the ACMD type (the others being `"effect_", "expression_", and "sound_").
-
-## Writing AnimCMD functions
-ACMD functions are completely controlled by frames, so the most important functions are related to frames.
-In [our replacement of Fox's shine](source/script_replacement.hpp#L47), we can see the first method of declaring which frame we are working on:
-```C
-// Frame 1
-acmd.frame(1);
-if (acmd.is_excute()) { ... }
-```
-
-Another method that is frequently used is `wait(x)`, which means the frame `x` frames after the previous frame timer. This can be seen in our [replacement of Squirtle's uptilt](source/script_replacement.hpp#L65).
-```C
-// This wait occurred after the previous frame(5)
-// Frame 7
-acmd.wait(2);
-if (acmd.is_excute()) { ... }
-``` 
-
-[TODO: Explain types of functions we can use in ACMD: lua_State, lua_bind]
