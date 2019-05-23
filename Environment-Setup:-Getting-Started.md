@@ -21,6 +21,14 @@ NOTE: this section is written under the assumption you have you are setup in a s
 TARGET		:=	my_plugin
 ```
 
+# Building and installing a project
+To build our plugin, run the following command in the root of our project:
+```sh
+make clean && make
+```
+
+This will generate an elf which can be placed into SaltyNX's plugin folder (with SaltyNX already installed) in order to apply our functionality when the game launches.
+
 # Researching with GHIDRA
 
 This section is likely only necessary if you would like to do code editing or further understand how exactly Ultimate implements some functionality.
