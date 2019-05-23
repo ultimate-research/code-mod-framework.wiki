@@ -29,7 +29,9 @@ Download NXTool to convert your character NROs to ELF files. In your terminal, y
 `./nxtool [path/to/fighter/NRO] --elf=[path/to/output/ELF]`
 
 So for example, 
-`./nxtool lua2cpp_pfushigisou.nro --elf=lua2cpp_pfushigisou.elf`
+```sh
+> ./nxtool lua2cpp_pfushigisou.nro --elf=lua2cpp_pfushigisou.elf`
+```
 
 Then we can find the function that we want with a program pre-installed with DEVKITPRO.
 `$DEVKITPRO/devkitA64/bin/aarch64-none-elf-readelf -sW [path/to/character/ELF] | grep "[part of the function name]"`
