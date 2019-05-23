@@ -15,7 +15,7 @@ Now in the `romfs/data.arc`, we can find all the character files as precompiled 
 Originally, Nintendo wrote these character files in Lua, had them transpiled into C++ using a program called `lua2cpp`, and finally compiled them down into ARM code that the Switch can use in the NRO format. The Lua transpilation step provides a tremendous amount of obfuscation to what used to be quite simple code, but it is still readable once the conventions are learned. 
 
 ### Where's the script for Mario's up smash?
-A character's NRO file is simple in terms of organization. It communicates where all its script are using its exported functions, which include:
+A character's NRO file is simple in terms of organization. It communicates where all its scripts are using its exported functions, which include:
 
 Name | Functions
 --- | ---
