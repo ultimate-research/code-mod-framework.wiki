@@ -36,7 +36,7 @@ Then we can find the function that we want with a program pre-installed with DEV
 
 So if I wanted to find `HitModule__set_status_all` because Ivysaur uses it for her up smash, I'd find:
 ```sh
-$DEVKITPRO/devkitA64/bin/aarch64-none-elf-readelf -sW lua2cpp_pfushigisou.elf | grep "HitModule"
+> $DEVKITPRO/devkitA64/bin/aarch64-none-elf-readelf -sW lua2cpp_pfushigisou.elf | grep "HitModule"
    122: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND _ZN3app8lua_bind25HitModule__set_whole_implEPNS_26BattleObjectModuleAccessorENS_9HitStatusEi
    350: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND _ZN3app8lua_bind30HitModule__set_status_all_implEPNS_26BattleObjectModuleAccessorENS_9HitStatusEi
 ```
@@ -83,4 +83,4 @@ So we can see that the syntax
 ```CPP
 l2c_agent->sv_set_function_hash(&shine_replace, hash40("game_speciallwstart"));
 ```
-simply has arguments of our replacement function's address and the hash40 of the animation name. Notice it is prepended by the ACMD type (the others being `"effect_", "expression_", and "sound_").
+simply has arguments of our replacement function's address and the hash40 of the animation name. Notice it is prepended by the ACMD type (the others being `"effect_"`, `"expression_"`, and `"sound_"`).
