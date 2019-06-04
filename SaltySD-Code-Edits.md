@@ -9,6 +9,9 @@ There are 3 steps to replacing a function:
 3. Use `SaltySD_function_replace_sym`
 
 So first of all you want to locate a function you want to reimplement. In order to do this, you'll need to use a software reverse engineering framework to inspect the game's NSO file. For this I'd recommend [GHIDRA](http://ghidra-sre.org) with [the switch GHIDRA loader](https://github.com/Adubbz/Ghidra-Switch-Loader/releases).
+
+*Editor's note: this replacement won't convince "the game" that we're always in training mode. It only convinces the smash ball, as you can see this function is used by the smash ball to determine its behavior. However, the idea remains the same, and so this should always be considered when replacing a function. - jugeeya*
+
 For my example, I'm going to convince the game we're always in training mode. I've found a function called app::smashball::is_training_mode(void) in GHIDRA, here's a small excerpt from the disassembly and decompilation of them offered by GHIDRA:
 ```
                              **************************************************************
@@ -52,8 +55,8 @@ ulonglong is_training_mode(void)
 ```
 
 Important takeaways from this:
--is_training_mode takes no arguments (void) and returns a ulonglong (aka a 64 bit unsigned integer).
--is_training_mode has a "mangled" name of _ZN3app9smashball16is_training_modeEv
+- is_training_mode takes no arguments (void) and returns a ulonglong (aka a 64 bit unsigned integer).
+- is_training_mode has a "mangled" name of _ZN3app9smashball16is_training_modeEv
 
 Now, when we reimplement this we need to make sure we match the arguments taken and the return value given, otherwise things will likely break. So our reimplementation should look something like this:
 
