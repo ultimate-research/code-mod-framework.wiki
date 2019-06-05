@@ -1,8 +1,6 @@
 # Ultimate Code Mod Framework
 A C/C++ project framework/template for those starting off with function replacement through SaltyNX. To get started, we recommend using the guides on the right to [get started](https://github.com/ultimate-research/code-mod-framework/wiki/Environment-Setup:-Getting-Started).
 
-If there are any questions this guide does not cover, feel free to reach out in the [Smash Ultimate Modding Discord](https://discord.gg/ASJyTrZ) in the `#code-edits` channel.
-
 The guides will teach you: 
 * [Setting Up the Framework and Creating a Template for your mods](https://github.com/ultimate-research/code-mod-framework/wiki/Environment-Setup:-Getting-Started)
 * [The basics of AnimCMD Replacement.](https://github.com/ultimate-research/code-mod-framework/wiki/Moveset-Edits:-AnimCMD-Scripts)
@@ -12,3 +10,6 @@ The guides will teach you:
 
 You may also choose to use an IDE to write your plugins. We Currently offer guides on these applications:
 * [Setting up Visual Studio Code](https://github.com/ultimate-research/code-mod-framework/wiki/Using-the-Framework-with-Visual-Studio-Code)
+
+## Support
+If there are any questions this guide does not cover, feel free to reach out in the [Smash Ultimate Modding Discord](https://discord.gg/ASJyTrZ) in the `#code-edits` channel.
