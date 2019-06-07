@@ -16,6 +16,7 @@ Visual Studio Code is a very lightweight and useful IDE (text editor) for progra
         {
             "name": "SaltySD Plugin",
             "includePath": [
+                "${workspaceFolder}/**",
                 "/path/to/devkitPro/devkitA64/aarch64-none-elf/include/**",
                 "/path/to/devkitPro/devkitA64/lib/gcc/aarch64-none-elf/8.3.0/include/**",
                 "/path/to/devkitPro/libnx/include/**"
