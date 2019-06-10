@@ -21,7 +21,7 @@ Name | Functions
 --- | ---
 AnimCMD scripts | <ul> <li> `lua2cpp::create_agent_fighter_animcmd_effect_[character]` </li> <li> `lua2cpp::create_agent_fighter_animcmd_effect_share_[character]` </li> <li> `lua2cpp::create_agent_fighter_animcmd_expression_[character]` </li> <li> `lua2cpp::create_agent_fighter_animcmd_expression_share_[character]` </li> <li> `lua2cpp::create_agent_fighter_animcmd_game_[character]` </li> <li> `lua2cpp::create_agent_fighter_animcmd_game_share_[character]`</li> <li> `lua2cpp::create_agent_fighter_animcmd_sound_[character]` </li> <li> `lua2cpp::create_agent_fighter_animcmd_sound_share_[character]` </li> </ul>
 Status scripts | `lua2cpp::create_agent_fighter_status_script_[character]`
-AI scripts | `lua2cpp::create_agent_fighter_ai_action_[character]`
+AI scripts | <ul> <li> `lua2cpp::create_agent_fighter_ai_action_[character]` </li> <li> `lua2cpp::create_agent_fighter_ai_mode_[character]` </li> </ul>
 
 **AnimCMD** controls how each of a character's animations work, and it is split into four categories: `game`, `effect`, `expression`, and `sound`. AnimCMD is frame-based, and takes care of a lot of the scripting required to make up what we consider a character's moveset. For example, almost all normal hitboxes are defined in a character's `game` AnimCMD scripts. From here on, "ACMD" and "AnimCMD" will be used interchangeably.
 
@@ -30,7 +30,7 @@ AI scripts | `lua2cpp::create_agent_fighter_ai_action_[character]`
 (In Smash 4, these were exactly MSC scripts, and we called statuses "actions".) 
 Furthermore, animations and their ACMD code are *called from status scripts*. Just as well, there are many special moves and other actions whose main behavior is instead found in these status scripts (usually because they can't be expressed in ACMD), and pretty much all functionality common to all characters (ledge mechanics, respawning, ... pretty much everything) is controlled by the status scripts in `lua2cpp_common.nro`.
 
-**AI scripts** control how CPUs function, and they have their own system separate from the previous two types of scripts. (I'm actually not too familiar with the inner workings of AI scripts, so if anyone else has better info, feel free to add it here.)
+**AI scripts** control how CPUs behave. Their code is responsible for setting the CPU's virtual controller inputs (button combinations and stick position), evaluating the positions/speeds of the CPU, the target, the stage, and many other factors to make decisions. AI scripts exhibit the most usage of Lua-like features, such as a table of named global variables (hashed, ex: "lifetime_", "update_count", "phase_func", etc), or the use of variables to store functions to perform routines.
 
 
 ## Menu/Item code
