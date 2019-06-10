@@ -8,7 +8,7 @@ The guides will teach you:
 * [Using SaltySD's Core Functionality to Replace Engine Functions](https://github.com/ultimate-research/code-mod-framework/wiki/SaltySD-Code-Edits)
 * [How and Where Smash Ultimate's code is organized](https://github.com/ultimate-research/code-mod-framework/wiki/Environment-Setup:-Where's-the-code-in-Ultimate,-and-how-does-it-work%3F)
 
-You may also choose to use an IDE to write your plugins. We Currently offer guides on these applications:
+You may also choose to use an IDE to write your plugins. We currently offer guides on these applications:
 * [Setting up Visual Studio Code](https://github.com/ultimate-research/code-mod-framework/wiki/Using-the-Framework-with-Visual-Studio-Code)
 
 ## Support
