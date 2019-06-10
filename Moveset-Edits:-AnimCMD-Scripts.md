@@ -2,7 +2,7 @@
 AnimCMD controls how each of a character's animations work, and it is split into four categories: `game`, `effect`, `expression`, and `sound`. AnimCMD is frame-based, and takes care of a lot of the scripting required to make up what we consider a character's moveset. For example, almost all normal hitboxes are defined in a character's `game` AnimCMD scripts. From here on, "ACMD" and "AnimCMD" will be used interchangeably.
 
 ## Reading AnimCMD functions
-The best resource now for reading AnimCMD functions is [ruben_dal's](https://github.com/rubendal) [Smash Ultimate Data Viewer](https://rubendal.github.io/ssbu/#/Character). It has all of a character's article's `game` AnimCMD scripts parsed to look like they originally were written, and also closer to how we'll write code in this framework. 
+The best resource now for reading AnimCMD functions is [ruben_dal's](https://github.com/rubendal) [Smash Ultimate Data Viewer](https://rubendal.github.io/ssbu/#/Character). It has all of a character's article's `game` AnimCMD scripts parsed into a readable C-like syntax, and in some ways close to how we'll write code in this framework. 
 
 [TODO: Show example of Ruben's viewer and explain it]
 [TODO: Explain types of functions we can use in ACMD: lua_State, lua_bind]
