@@ -16,7 +16,7 @@ acmd.frame(1);
 if (acmd.is_excute()) { ... }
 ```
 
-Another method that is frequently used is `wait(x)`, which means the frame `x` frames after the previous frame timer. This can be seen in our [replacement of Squirtle's uptilt](source/script_replacement.hpp#L65).
+Another method that is frequently used is `wait(x)`, which delays execution until `x` frames after the frame it is called. This can be seen in our [replacement of Squirtle's uptilt](source/script_replacement.hpp#L65).
 ```C
 // This wait occurred after the previous frame(5)
 // Frame 7
