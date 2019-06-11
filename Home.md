@@ -1,5 +1,5 @@
 # Ultimate Code Mod Framework
-A C/C++ project framework/template for those starting off with function replacement through SaltyNX. To get started, we recommend using the guides on the right to [get started](https://github.com/ultimate-research/code-mod-framework/wiki/Environment-Setup:-Getting-Started).
+A C/C++ project framework/template for those starting off with function replacement through SaltyNX. To get started, we recommend using the guides on the right. [get started](https://github.com/ultimate-research/code-mod-framework/wiki/Environment-Setup:-Getting-Started).
 
 The guides will teach you: 
 * [Setting Up the Framework and Creating a Template for your mods](https://github.com/ultimate-research/code-mod-framework/wiki/Environment-Setup:-Getting-Started)
