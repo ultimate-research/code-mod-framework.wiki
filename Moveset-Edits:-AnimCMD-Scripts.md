@@ -9,14 +9,14 @@ The best resource now for reading AnimCMD functions is [ruben_dal's](https://git
 
 ## Writing AnimCMD functions
 ACMD functions are completely controlled by frames, so the most important functions are related to frames.
-In [our replacement of Fox's shine](source/script_replacement.hpp#L47), we can see the first method of declaring which frame we are working on:
+In [our replacement of Fox's shine](https://github.com/ultimate-research/code-mod-example/blob/master/source/script_replacement.hpp#L88), we can see the first method of declaring which frame we are working on:
 ```C
 // Frame 1
 acmd.frame(1);
 if (acmd.is_excute()) { ... }
 ```
 
-Another method that is frequently used is `wait(x)`, which delays execution until `x` frames after the frame it is called. This can be seen in our [replacement of Squirtle's uptilt](source/script_replacement.hpp#L65).
+Another method that is frequently used is `wait(x)`, which delays execution until `x` frames after the frame it is called. This can be seen in our [replacement of Squirtle's uptilt](https://github.com/ultimate-research/code-mod-example/blob/master/source/script_replacement.hpp#L100).
 ```C
 // This wait occurred after the previous frame(5)
 // Frame 7
