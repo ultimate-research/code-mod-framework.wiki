@@ -16,10 +16,7 @@ rm -rf code-mod-example/.git/
 NOTE: this section is written under the assumption you have you are setup in a similar manner as to the "Getting Started" section.
 
 1. Make a copy of the code-mod-example folder, name it whatever you'd like (this is just so you don't have to redownload the template every time you start a new project). Alternatively, if there has been an update, you may want to reclone the reposititory.
-2. Edit the Makefile within the copy you've made, changing [Line 32](https://github.com/ultimate-research/code-mod-example/blob/master/Makefile#L32) and replace "my_plugin" with the name of your project.
-```make
-TARGET		:=	my_plugin
-```
+2. Change the name of your code-mod-example folder to whatever you'd like your project to be named. The final plugin will be named after this folder. 
 
 # Building and installing a project
 To build our plugin, run the following command in the root of our project:
