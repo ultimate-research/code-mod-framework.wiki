@@ -5,27 +5,28 @@ AnimCMD controls how each of a character's animations work, and it is split into
 The best resource now for reading AnimCMD functions is [ruben_dal's](https://github.com/rubendal) [Smash Ultimate Data Viewer](https://rubendal.github.io/ssbu/#/Character). It has all of a character's article's `game` AnimCMD scripts parsed into a readable C-like syntax, and in some ways close to how we'll write code in this framework. 
 
 [TODO: Show example of Ruben's viewer and explain it]
+
 [TODO: Explain types of functions we can use in ACMD: lua_State, lua_bind]
 
 ## Writing AnimCMD functions
 ACMD functions are completely controlled by frames, so the most important functions are related to frames.
-In [our replacement of Fox's shine](https://github.com/ultimate-research/code-mod-example/blob/master/source/script_replacement.hpp#L88), we can see the first method of declaring which frame we are working on:
+In [our replacement of Fox's shine](https://github.com/ultimate-research/code-mod-example/blob/master/source/acmd_edits.h#L31), we can see the first method of declaring which frame we are working on:
 ```C
 // Frame 1
-acmd.frame(1);
-if (acmd.is_excute()) { ... }
+acmd->frame(1);
+if (acmd->is_excute()) { ... }
 ```
 
-Another method that is frequently used is `wait(x)`, which delays execution until `x` frames after the frame it is called. This can be seen in our [replacement of Squirtle's uptilt](https://github.com/ultimate-research/code-mod-example/blob/master/source/script_replacement.hpp#L100).
+Another method that is frequently used is `wait(x)`, which delays execution until `x` frames after the frame it is called. This can be seen in our [replacement of Squirtle's uptilt](https://github.com/ultimate-research/code-mod-example/blob/master/source/acmd_edits.h#L24).
 ```C
 // This wait occurred after the previous frame(5)
 // Frame 7
-acmd.wait(2);
-if (acmd.is_excute()) { ... }
+acmd->wait(2);
+if (acmd->is_excute()) { ... }
 ``` 
 
 ### What if I want to use a function that isn't yet defined in the framework?
-Download NXTool to convert your character NROs to ELF files. In your terminal, you'd type
+Download NXTool or nx2elf to convert your character NROs to ELF files. In your terminal, you'd type
 `./nxtool [path/to/fighter/NRO] --elf=[path/to/output/ELF]`
 
 For example, 
@@ -55,34 +56,12 @@ namespace app::lua_bind
 ```
 
 ## Using this framework to replace AnimCMD functions
-We'll be working in `script_replacement.hpp`, specifically `replace_scripts()`. Notice how the code is already laid out:
-```CPP
-void replace_scripts(L2CAgent* l2c_agent, u8 category, int kind) {
-    // fighter
-    if (category == BATTLE_OBJECT_CATEGORY_FIGHTER) {
-        // fox
-        if (kind == FIGHTER_KIND_FOX) {
-          l2c_agent->sv_set_function_hash(&shine_replace, hash40("game_speciallwstart"));
-          l2c_agent->sv_set_function_hash(&shine_replace, hash40("game_specialairlwstart"));
-        }
-
-        // ivysaur
-        if (kind == FIGHTER_KIND_PFUSHIGISOU) {
-          l2c_agent->sv_set_function_hash(&ivy_upsmash, hash40("game_attackhi4"));
-        }
-
-        // squirtle
-        if (kind == FIGHTER_KIND_PZENIGAME) {
-          l2c_agent->sv_set_function_hash(&squirtle_utilt, hash40("game_attackhi3"));
-        }
-    }
-}
-```
+Creating an ACMD function involves using the `ACMD` constructor to create an ACMD object to place in the `acmd_objs` global array in [`acmd_edits.h`](https://github.com/ultimate-research/code-mod-example/blob/master/source/acmd_edits.h#L15). The constructor is of the form:
+`ACMD(battle_object_category, battle_object_kind, animation_name, acmd_script_name, acmd_function`
 
 In order to specify which character (or weapon, or ...) we would like to replace an ACMD function for, we can use the BATTLE_OBJECT_CATEGORY and KIND of the battle_object associated to the current L2CAgent. Finding which categories correspond to what type of object and which "KIND"s are associated to which characters, search for "BATTLE_OBJECT_CATEGORY" and "FIGHTER_KIND" [here](https://gist.github.com/BenHall-7/4fbe4ae7a466271a24d75fd7589bdaf2). That link tells you what the actual values of the constants are in-game, but since they are also defined in `const_value_table.h` we can use them freely.
 
-We can see that the syntax 
-```CPP
-l2c_agent->sv_set_function_hash(&shine_replace, hash40("game_speciallwstart"));
-```
-simply has arguments of our replacement function's address and the hash40 of the animation name. Notice it is prepended by the ACMD type (the others being `"effect_"`, `"expression_"`, and `"sound_"`).
+An example for Fox's shine, whose grounded animation is "SpecialLwStart", has the corresponding constructor:
+`ACMD("BATTLE_OBJECT_CATEGORY_FIGHTER", "FIGHTER_KIND_FOX", "special_lw_start", "game_speciallwstart", [] (ACMD*) -> void {/* body of acmd function... */}`
+
+Notice the animation name is generally the terms of the animation in lowercase separated by underscores, and the acmd script name is is prepended by the ACMD type (the others being `"effect_"`, `"expression_"`, and `"sound_"`) without any underscores.
