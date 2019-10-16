@@ -4,7 +4,7 @@ Visual Studio Code is a very lightweight and useful IDE (text editor) for progra
 ## Setting Everything Up
 1. First, [download](https://code.visualstudio.com/) and install VS Code. If you already have it, skip this step. Once that is done installing you will also need the [C/C++ Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) for intellisense and code completion, which we will configure in the next steps.
 
-2. For the rest of the setup, you will need to have a created the skeleton project for your plugin OR the `code-mod-example` downloaded. Whatever you choose to do, open the folder in VS Code before continuing
+2. For the rest of the setup, you will need to have created the skeleton project for your plugin OR the `code-mod-example` downloaded. Whatever you choose to do, open the folder in VS Code before continuing
 
 3. Press `Ctrl + shift + p` top open the command palette, then type `C/C++: Edit Configurations (JSON)`. You can also edit the configuration via the UI if that's more your style, but you wont be able to change the configuration name.
 
