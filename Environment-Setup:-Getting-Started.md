@@ -13,7 +13,7 @@ rm -rf code-mod-example/.git/
 
 # Creating a new project
 
-NOTE: this section is written under the assumption you have you are setup in a similar manner as to the "Getting Started" section.
+NOTE: this section is written under the assumption that you are setup in a similar manner to the "Getting Started" section.
 
 1. Make a copy of the code-mod-example folder, name it whatever you'd like (this is just so you don't have to redownload the template every time you start a new project). Alternatively, if there has been an update, you may want to reclone the reposititory.
 2. Change the name of your code-mod-example folder to whatever you'd like your project to be named. The final plugin will be named after this folder. 
