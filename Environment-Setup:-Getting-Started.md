@@ -8,7 +8,6 @@ Instructions on how to do so can be found here: [https://switchbrew.org/wiki/Set
 3. From within said folder, run the following commands:
 ```sh
 git clone --recursive https://github.com/ultimate-research/code-mod-example.git
-
 rm -rf code-mod-example/.git/
 ```
 
